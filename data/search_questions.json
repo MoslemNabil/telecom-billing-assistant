@@ -1,0 +1,134 @@
+{
+  "about": "Telecom policy and bill questions with the chunk that answers them. 'answers' lists a document name and words the chunk must contain. Optional 'citation' checks the exact clause, bill line, or offer pointer.",
+  "questions": [
+    {
+      "q": "What is the late payment fee?",
+      "answers": [["terms_and_conditions_en.md", "50 EGP"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "2.1"}
+    },
+    {
+      "q": "When is a postpaid bill due?",
+      "answers": [["terms_and_conditions_en.md", "within 14 days"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "1.1"}
+    },
+    {
+      "q": "How long do I have to dispute a charge?",
+      "answers": [["terms_and_conditions_en.md", "within 30 days"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "3.1"}
+    },
+    {
+      "q": "What happens if I cancel my 24-month contract early?",
+      "answers": [["terms_and_conditions_en.md", "remaining device subsidy"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "4.2"}
+    },
+    {
+      "q": "When will a confirmed overcharge be credited?",
+      "answers": [["terms_and_conditions_en.md", "10 business days"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "5.1"}
+    },
+    {
+      "q": "Does unlimited data slow down after 500 GB?",
+      "answers": [["terms_and_conditions_en.md", "500 GB"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "6.1"}
+    },
+    {
+      "q": "Can I keep my telephone number when switching providers?",
+      "answers": [["terms_and_conditions_en.md", "number transfer"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "7.1"}
+    },
+    {
+      "q": "How much can I save with Bundle Saver 50?",
+      "answers": [["offers_catalog_en.md", "50 EGP per month"]],
+      "citation": {"source_kind": "offer", "offer_code": "BUNDLE-SAVE-50"}
+    },
+    {
+      "q": "Which plans are eligible for the Fiber Upgrade Reward?",
+      "answers": [["offers_catalog_en.md", "FIBER-200"]],
+      "citation": {"source_kind": "offer", "offer_code": "FIBER-UPGRADE-100"}
+    },
+    {
+      "q": "How many mobile lines can I add to my home fiber account?",
+      "answers": [["offers_catalog_en.md", "three mobile lines"]],
+      "citation": {"source_kind": "offer", "offer_code": "FAMILY-SIM-3"}
+    },
+    {
+      "q": "How do I pay my bill?",
+      "answers": [["billing_faq_en.md", "bank transfer"]]
+    },
+    {
+      "q": "What does a pro-rated subscription charge mean?",
+      "answers": [["billing_faq_en.md", "part of the month"]]
+    },
+    {
+      "q": "Can I cancel a callback?",
+      "answers": [["billing_faq_en.md", "cancelled before it starts"]]
+    },
+    {
+      "q": "How much were my international calls?",
+      "answers": [["sample_bill.md", "120.00 EGP"]],
+      "citation": {
+        "source_kind": "bill_line",
+        "bill_external_id": "BILL-2026-11-0001",
+        "bill_line_no": 2
+      }
+    },
+    {
+      "q": "What is the VAT amount on bill BILL-2026-11-0001?",
+      "answers": [["sample_bill.md", "79.80 EGP"]],
+      "citation": {
+        "source_kind": "bill_line",
+        "bill_external_id": "BILL-2026-11-0001",
+        "bill_line_no": 4
+      }
+    },
+    {
+      "q": "How much is the monthly fiber plan on the sample bill?",
+      "answers": [["sample_bill.md", "500.00 EGP"]],
+      "citation": {
+        "source_kind": "bill_line",
+        "bill_external_id": "BILL-2026-11-0001",
+        "bill_line_no": 1
+      }
+    },
+    {
+      "q": "كم تبلغ رسوم التأخر في السداد؟",
+      "answers": [["terms_and_conditions_ar.md", "50 جنيهًا"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "2.1"}
+    },
+    {
+      "q": "خلال كم يومًا يجب تقديم الاعتراض على الفاتورة؟",
+      "answers": [["terms_and_conditions_ar.md", "30 يومًا"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "3.1"}
+    },
+    {
+      "q": "متى تتم إضافة المبالغ الزائدة إلى الفاتورة؟",
+      "answers": [["terms_and_conditions_ar.md", "10 أيام عمل"]],
+      "citation": {"source_kind": "terms_clause", "clause_ref": "5.1"}
+    },
+    {
+      "q": "كم يوفر عرض BUNDLE-SAVE-50 شهريًا؟",
+      "answers": [["offers_catalog_ar.md", "50 جنيهًا شهريًا"]],
+      "citation": {"source_kind": "offer", "offer_code": "BUNDLE-SAVE-50"}
+    },
+    {
+      "q": "ما مدة رصيد ترقية الألياف؟",
+      "answers": [["offers_catalog_ar.md", "ستة أشهر"]],
+      "citation": {"source_kind": "offer", "offer_code": "FIBER-UPGRADE-100"}
+    },
+    {
+      "q": "كيف أدفع فاتورتي؟",
+      "answers": [["billing_faq_ar.md", "التحويل البنكي"]]
+    },
+    {
+      "q": "لماذا فاتورتي أعلى من الشهر الماضي؟",
+      "answers": [["billing_faq_ar.md", "خارج الباقة"]]
+    }
+  ],
+  "out_of_scope": [
+    "What will the weather be in Cairo tomorrow?",
+    "Can you recommend a good restaurant nearby?",
+    "Do you sell concert tickets?",
+    "How do I reset my home router?",
+    "هل توجد وظائف شاغرة لدى الشركة؟"
+  ]
+}

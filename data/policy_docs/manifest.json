@@ -1,0 +1,68 @@
+{
+  "about": "Metadata used by labs/upload_docs.py. sample_bill.md links its numbered sections to the seeded bill lines.",
+  "documents": [
+    {
+      "file": "terms_and_conditions_en.md",
+      "doc_kind": "terms",
+      "language": "en",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "terms_and_conditions_ar.md",
+      "doc_kind": "terms",
+      "language": "ar",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "offers_catalog_en.md",
+      "doc_kind": "offer_catalog",
+      "language": "en",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "offers_catalog_ar.md",
+      "doc_kind": "offer_catalog",
+      "language": "ar",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "billing_faq_en.md",
+      "doc_kind": "billing_faq",
+      "language": "en",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "billing_faq_ar.md",
+      "doc_kind": "billing_faq",
+      "language": "ar",
+      "version": "2026-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-12-31",
+      "source": "telecom-demo"
+    },
+    {
+      "file": "sample_bill.md",
+      "doc_kind": "bill",
+      "language": "en",
+      "version": "2026-11",
+      "effective_from": "2026-11-01",
+      "source": "telecom-demo",
+      "bill_external_id": "BILL-2026-11-0001"
+    }
+  ]
+}

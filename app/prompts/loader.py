@@ -14,7 +14,7 @@ class Prompt:
     """One version of one prompt: the rules (the system message) and the user message, with blanks."""
     name: str
     version: str
-    rules: Template  # may have blanks too, like $calendar (Session 9)
+    rules: Template  # may have blanks too, like $customer_id or $today
     question: Template  # blanks look like $evidence and $question
 
     def system(self, **values: str) -> dict:

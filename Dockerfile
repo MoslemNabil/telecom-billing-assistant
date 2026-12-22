@@ -1,6 +1,9 @@
 # Dockerfile: the recipe for our API's image
 FROM python:3.13-slim
 
+LABEL org.opencontainers.image.title="Telecom Billing Assistant"
+LABEL org.opencontainers.image.description="Grounded telecom billing explanations and human-agent callback scheduling"
+
 # 1. The tool that installs our packages
 RUN pip install uv
 

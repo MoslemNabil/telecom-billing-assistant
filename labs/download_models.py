@@ -1,5 +1,5 @@
 # labs/download_models.py
-"""Download the two search models once (about 2.7 GB), before class. After that they load from the cache.
+"""Download the two search models once (about 2.7 GB), before first use. After that they load from the cache.
 
     uv run python -m labs.download_models
 """

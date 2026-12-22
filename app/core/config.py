@@ -2,7 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, FilePath, SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.core.enums import LogLevel
@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     )
 
     APP_NAME: str = "Telecom Billing Assistant"
-    APP_VERSION: str = "0.10.0"
+    APP_VERSION: str = "0.1.0"
     LOG_LEVEL: LogLevel = LogLevel.INFO
 
     # The LLM: no defaults, so the app refuses to start without them
@@ -32,17 +32,11 @@ class Settings(BaseSettings):
     LLM_MAX_RETRIES: int = Field(default=1, ge=0, le=3)  # tries after the first one (the client's own default is 2)
     LLM_TEMPERATURE: float = Field(default=0, ge=0, le=2)  # 0: the most likely words, the same answer every time
 
-    # Answers (Session 8): which version of the prompt in app/prompts/answer/ to use
-    ANSWER_PROMPT_VERSION: str = "v2"
-
-    # The agent (Session 9): its prompt, and the limits on each patient message
+    # The agent: its prompt, and the limits on each customer message
     AGENT_PROMPT_VERSION: str = "v1"
-    AGENT_MAX_STEPS: int = Field(default=5, ge=1, le=10)  # model calls per patient message, at most
-    AGENT_TOKEN_BUDGET: int = Field(default=20000, gt=0)  # tokens per patient message, at most
+    AGENT_MAX_STEPS: int = Field(default=5, ge=1, le=10)  # model calls per customer message, at most
+    AGENT_TOKEN_BUDGET: int = Field(default=20000, gt=0)  # tokens per customer message, at most
     AGENT_HISTORY_MESSAGES: int = Field(default=30, ge=2)  # how many stored messages the model sees again
-
-    # The clinic's data file: it must exist
-    DOCTORS_PATH: FilePath = BASE_DIR / "data" / "doctors.json"
 
     # Warn in the log when one question sends more tokens than this
     PROMPT_TOKENS_WARNING: int = Field(default=3000, gt=0)
@@ -56,10 +50,10 @@ class Settings(BaseSettings):
     CHUNK_SIZE: int = Field(default=800, ge=200, le=4000)
     CHUNK_OVERLAP: int = Field(default=120, ge=0)
 
-    # The database: PostgreSQL only from Session 7 (search needs pgvector and full-text search)
+    # PostgreSQL only: search needs pgvector and full-text search.
     DATABASE_URL: str = Field(pattern=r"^postgresql\+asyncpg://")
 
-    # Search (Session 7): the two models, and how many results each step keeps
+    # Search: the two models, and how many results each step keeps.
     EMBEDDING_MODEL: str = "intfloat/multilingual-e5-small"
     EMBEDDING_BATCH_SIZE: int = Field(default=32, gt=0)
     RERANKER_MODEL: str = "BAAI/bge-reranker-v2-m3"

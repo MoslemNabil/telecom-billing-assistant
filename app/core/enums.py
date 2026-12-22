@@ -15,26 +15,7 @@ class Role(StrEnum):
     SYSTEM = "system"
     USER = "user"
     ASSISTANT = "assistant"
-    TOOL = "tool"  # a tool's result, sent back to the model (Session 9)
-
-
-class Specialty(StrEnum):
-    """The clinic's medical specialties."""
-    DERMATOLOGY = "dermatology"
-    PEDIATRICS = "pediatrics"
-    INTERNAL_MEDICINE = "internal-medicine"
-    DENTISTRY = "dentistry"
-
-
-class Weekday(StrEnum):
-    """Days of the week, starting from Saturday like the clinic's week."""
-    SATURDAY = "saturday"
-    SUNDAY = "sunday"
-    MONDAY = "monday"
-    TUESDAY = "tuesday"
-    WEDNESDAY = "wednesday"
-    THURSDAY = "thursday"
-    FRIDAY = "friday"
+    TOOL = "tool"  # a tool's result, sent back to the model
 
 
 class DocumentType(StrEnum):
@@ -62,12 +43,6 @@ class ContentLanguage(StrEnum):
     BILINGUAL = "bilingual"
 
 
-class AppointmentStatus(StrEnum):
-    """Where a booking stands. A cancelled booking stays in the table, so its history is kept."""
-    BOOKED = "booked"
-    CANCELLED = "cancelled"
-
-
 class ToolName(StrEnum):
     """The seven telecom tools. Only the two callback tools may write."""
     GET_BILL_DETAILS = "get_bill_details"
@@ -79,16 +54,10 @@ class ToolName(StrEnum):
     CANCEL_AGENT_CALLBACK = "cancel_agent_callback"
 
 
-class ChangeAction(StrEnum):
-    """What cancel_or_reschedule should do with an appointment."""
-    CANCEL = "cancel"
-    RESCHEDULE = "reschedule"
-
-
 class EventKind(StrEnum):
-    """What the agent tells the patient while it works (Session 10). Each one is an SSE event name."""
+    """What the agent tells the customer while it works. Each one is an SSE event name."""
     STATUS = "status"  # what it is doing now: "Looking up free times..."
     TOKEN = "token"  # a piece of the answer, as the model writes it
     SOURCES = "sources"  # numbered evidence used by a verified answer or callback preview
-    CONFIRM = "confirm"  # a change waiting for the patient's yes, with its details
+    CONFIRM = "confirm"  # a change waiting for the customer's yes, with its details
     DONE = "done"  # the whole reply: the last event

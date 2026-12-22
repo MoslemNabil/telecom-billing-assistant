@@ -90,7 +90,3 @@ class TelecomAPI:
             raise APIError(
                 "The server took too long to answer. Please try again."
             ) from error
-
-
-# labs/stream.py still imports this older name.
-ClinicAPI = TelecomAPI

@@ -206,7 +206,7 @@ with st.sidebar:
         help="Sent in the JSON request body, never in the URL.",
     )
     st.caption(
-        "Billing data is read-only. Only callback bookings can change. | "
+        "Billing data is read-only. Only callback actions can change. | "
         "بيانات الفوترة للقراءة فقط. لا يتغير إلا حجز معاودة الاتصال."
     )
     if st.button("New conversation | محادثة جديدة", width="stretch"):

@@ -1,4 +1,4 @@
-"""Verify the callback preview gate, double-booking safety, and phone-suffix identity check.
+"""Verify the callback preview gate, duplicate-slot safety, and phone-suffix identity check.
 
     uv run python -m labs.callback_flow
 
@@ -70,7 +70,7 @@ def free_slots(client: httpx.Client) -> list[dict]:
     return response.json()
 
 
-def demo_booking(
+def create_test_callback(
     client: httpx.Client,
     slot: dict,
     reason: str = REASON,
@@ -111,7 +111,7 @@ def main() -> None:
                 "callback times and book the earliest billing callback for me. "
                 f"Reason: {REASON}"
             )
-            proposal, confirm, proposal_sources = talk(api, None, request)
+            proposal, confirm, _ = talk(api, None, request)
             print(f"You:   {request}")
             print(f"Agent: {proposal['reply']}")
             print(f"       tools: {', '.join(proposal['tools_used']) or 'none'}")
@@ -139,7 +139,7 @@ def main() -> None:
                 bool(labels.get("time")) and REASON.lower() in labels.get("reason", "").lower(),
             ))
             results.append(check(
-                "no booking exists before the yes",
+                "no callback exists before the yes",
                 not proposal.get("changed") and not proposal.get("booked"),
             ))
 
@@ -171,7 +171,7 @@ def main() -> None:
                 and ticket.get("status") == "booked",
             ))
 
-            print("\n4. A second booking of the same slot must conflict")
+            print("\n4. A second callback request for the same slot must conflict")
             if slot_id:
                 double = client.post(
                     "/agent/book",
@@ -185,12 +185,12 @@ def main() -> None:
                 )
                 print(f"   POST /agent/book -> {double.status_code}: {double.text}")
                 results.append(check(
-                    "double-book attempt returns conflict (409)",
+                    "duplicate-slot callback request returns conflict (409)",
                     double.status_code == 409
                     and double.json().get("error", {}).get("code") == "conflict",
                 ))
             else:
-                results.append(check("double-book attempt returns conflict (409)", False))
+                results.append(check("duplicate-slot callback request returns conflict (409)", False))
 
             print("\n5. Cancel with the correct phone")
             cancel = client.request(
@@ -209,7 +209,7 @@ def main() -> None:
             remaining = free_slots(client)
             if not remaining:
                 raise SystemExit("No free slot for the wrong-suffix cancellation check.")
-            second = demo_booking(client, remaining[0], "Callback created to verify identity")
+            second = create_test_callback(client, remaining[0], "Callback created to verify identity")
             second_ticket = second["ticket_id"]
             rejected = client.request(
                 "DELETE",

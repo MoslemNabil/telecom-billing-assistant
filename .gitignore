@@ -1,19 +1,36 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.pyc
 build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
-.venv
+.venv/
+.uv-cache/
+.uv-python/
+.uv-tools/
 
 # Secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
-# Uploaded files (Session 4)
+# Uploaded files
 data/uploads/
 
-# The SQLite database file (Session 5)
+# Local databases and dumps
 data/*.db
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.pgdump
+*.bak
+data/dumps/

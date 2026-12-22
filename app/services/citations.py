@@ -1,5 +1,5 @@
 # app/services/citations.py
-"""Numbered evidence for one agent turn, plus the clinic-style citation check."""
+"""Numbered evidence for one agent turn, plus the citation check."""
 import json
 import logging
 import re
@@ -18,8 +18,8 @@ def evidence(label: str, excerpt: str, citation: dict) -> dict:
 def checked_sources(numbers: list[int], entries: list[dict]) -> list[dict]:
     """Keep only known evidence numbers, once each, in the model's order.
 
-    This is the clinic repository's citation-check rule, applied to numbered
-    telecom evidence instead of numbered document chunks.
+    Only known numbers are kept, each once, in the model's order; numbered
+    telecom evidence is checked instead of raw document chunks.
     """
     valid = {entry["number"]: entry for entry in entries}
     unknown = [number for number in numbers if number not in valid]

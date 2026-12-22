@@ -1,4 +1,4 @@
-"""Watch the telecom agent's events arrive, with the seconds. Compare with labs/chat.py.
+"""Watch the telecom agent's events arrive, with the seconds.
 
     uv run python -m labs.stream +201000000001 "Why is my current bill higher?"
     uv run python -m labs.stream +201000000001 "Book a billing callback..." "yes"

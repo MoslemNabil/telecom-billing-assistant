@@ -10,7 +10,7 @@ from app.db.models import Chunk, Document
 
 @dataclass(frozen=True)
 class DocumentInfo:
-    """A document plus what we work out from its chunks (we don't store these twice: Session 5, 3NF)."""
+    """A document plus values computed from its chunks when needed."""
     document: Document
     chunks: int
     pages: int | None

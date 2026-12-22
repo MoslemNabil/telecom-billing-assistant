@@ -32,7 +32,7 @@ GAVE_UP = {
     "ar": "عذرًا، لم أستطع إكمال طلبك. حاول مرة أخرى، أو اطلب معاودة اتصال من أحد الموظفين.",
 }
 WAITING = {
-    "status": "waiting_for_patient",
+    "status": "waiting_for_customer",
     "message": "Nothing is changed yet. The customer is asked to confirm.",
 }
 

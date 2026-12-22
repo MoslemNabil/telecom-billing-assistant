@@ -1,1 +1,1 @@
-"""Clinic Booking Assistant."""
+"""Telecom Billing Assistant."""

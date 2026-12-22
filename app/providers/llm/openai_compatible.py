@@ -27,7 +27,7 @@ class ToolCall:
 
 @dataclass
 class LLMReply:
-    """What the model wrote, the tools it asks for (Session 9), and what it cost."""
+    """What the model wrote, the tools it asks for, and what it cost."""
     text: str
     tokens_in: int
     tokens_out: int
@@ -62,7 +62,7 @@ class OpenAICompatibleLLM:
         return self._reply(response, message.content or "", calls)
 
     def stream(self, messages: list[dict], tools: list[dict] | None = None) -> Iterator[str | LLMReply]:
-        """Like chat(), but the text comes piece by piece as the model writes it (Session 10).
+        """Like chat(), but the text comes piece by piece as the model writes it.
 
         Yields each piece of text (a str), then, last, the whole LLMReply: the full text, the tools it asks for,
         and the tokens."""

@@ -73,8 +73,8 @@ class IngestionService:
 
     The slow and risky work happens first; then one short transaction writes the
     document and all its chunks. A file's bytes still win an immediate duplicate
-    by SHA-256. Replacing a document uses the same row/chunk swap as the clinic
-    pipeline, without changing the search or embedding stages.
+    by SHA-256. Replacing a document swaps its row and chunks in the same way,
+    without changing the search or embedding stages.
     """
 
     def __init__(

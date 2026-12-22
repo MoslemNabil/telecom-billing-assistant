@@ -1,7 +1,7 @@
 [project]
-name = "clinic-assistant"
+name = "telecom-billing-assistant"
 version = "0.1.0"
-description = "Clinic Booking Assistant: answers clinic questions and books appointments"
+description = "Telecom Billing Assistant: grounded bill explanations and safe human-agent callbacks"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

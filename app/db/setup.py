@@ -4,7 +4,7 @@
     uv run python -m app.db.setup
 
 Use a fresh database for this version: ``Base.metadata.create_all`` adds the new
-tables but does not drop or migrate the old clinic tables.
+tables but does not drop or migrate legacy tables.
 
 Safe to run again: the seed uses stable UUIDs, external IDs and slot timestamps,
 so it never adds the same sample row twice.

@@ -1,7 +1,20 @@
 # Never copy these into the image
 .env
+.env.*
+!.env.example
 .git
-.venv
+.venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+.uv-cache/
+.uv-python/
+.uv-tools/
+.tmp/
 data/uploads/
 data/*.db
+*.dump
+*.sql.gz
+data/dumps/

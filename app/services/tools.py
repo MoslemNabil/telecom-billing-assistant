@@ -97,13 +97,13 @@ class CheckAgentAvailability(StrictToolModel):
 
 
 class BookAgentCallback(StrictToolModel):
-    """Prepare a callback booking for the system to show and ask the customer to confirm. This does not book until the customer says yes."""
+    """Prepare a callback request for the system to show and ask the customer to confirm. This does not book until the customer says yes."""
     customer_id: UUID = Field(description="The authenticated customer's id")
     slot_id: UUID = Field(description="A free agent slot id returned by check_agent_availability")
     reason: str = Field(min_length=2, max_length=500, description="A short reason for the callback")
     idempotency_key: str = Field(
         pattern=IDEMPOTENCY_KEY_PATTERN,
-        description="A fresh unique key for this booking attempt, 8-64 letters, digits, or dashes; reuse it only to retry the same attempt",
+        description="A fresh unique key for this callback attempt, 8-64 letters, digits, or dashes; reuse it only to retry the same attempt",
     )
 
 

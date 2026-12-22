@@ -72,7 +72,7 @@ class Document(Base):
 
 
 class Chunk(Base):
-    """One searchable piece of an uploaded document, kept close to the original clinic model."""
+    """One searchable piece of an uploaded document."""
 
     __tablename__ = "chunks"
     __table_args__ = (
@@ -289,7 +289,7 @@ class AgentSlot(Base):
 
 
 class Callback(Base):
-    """A callback booking. Booked rows reserve a slot through a partial unique index."""
+    """A callback reservation. Booked rows reserve a slot through a partial unique index."""
 
     __tablename__ = "callbacks"
     __table_args__ = (
@@ -328,7 +328,7 @@ class Callback(Base):
 # ===== Chat memory =====
 
 class Chat(Base):
-    """A customer chat, close to the clinic Conversation model plus ownership and language."""
+    """A customer chat with ownership, language, and a pending confirmation."""
 
     __tablename__ = "chats"
     __table_args__ = (

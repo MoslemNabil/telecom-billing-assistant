@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI):
 
     # A session factory: each request gets its own session (app/api/dependencies.py)
     app.state.sessions = make_sessions(app.state.engine)
-    # The two search models (Session 7): loaded once, shared by every request.
+    # The two search models: loaded once, shared by every request.
     # The first start downloads them (about 2.7 GB); after that they load from the cache in seconds.
     app.state.embeddings = E5Embeddings(settings.EMBEDDING_MODEL, settings.EMBEDDING_BATCH_SIZE)
     if app.state.embeddings.dimension != EMBEDDING_DIM:

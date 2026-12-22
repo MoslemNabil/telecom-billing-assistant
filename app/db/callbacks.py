@@ -1,7 +1,7 @@
 # app/db/callbacks.py
-"""The two callback writes, with the same safety rules as the clinic's booking flow.
+"""The two callback writes, with safe row locking and idempotent transactions.
 
-Booking locks the agent slot, checks an idempotency key, and inserts the callback in
+Reserving a callback locks the agent slot, checks an idempotency key, and inserts the callback in
 one transaction. Cancelling locks the callback row, checks ownership, and marks it
 cancelled in one transaction. Read-side services can call ``get_callback`` too.
 """
@@ -66,7 +66,7 @@ async def book_callback(
     reason_text: str | None = None,
     ticket_id: UUID | None = None,
 ) -> Callback:
-    """Book one free agent slot, idempotently and without a double booking.
+    """Reserve one free agent slot, idempotently and without duplicate callbacks.
 
     The slot row is locked first. A retry with the same key returns the original
     callback when it carries the same request details, and conflicts otherwise.
@@ -76,7 +76,7 @@ async def book_callback(
 
     try:
         async with session.begin():
-            # SELECT ... FOR UPDATE: anyone else booking this slot waits for our commit.
+            # SELECT ... FOR UPDATE: anyone else reserving this slot waits for our commit.
             slot = await session.scalar(
                 select(AgentSlot).where(AgentSlot.id == agent_slot_id).with_for_update()
             )
